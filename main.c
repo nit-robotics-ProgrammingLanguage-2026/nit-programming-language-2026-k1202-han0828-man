@@ -18,14 +18,31 @@ int output[12][12] = {0};
 
 int fill(int x, int y)
 {
-    /* TODO: 境界チェック・値チェック・訪問済みチェックを行い、上下左右を再帰呼び出しする */
-    return 0;
+    // 範囲外の場合
+    if (x < 0 || x >= 12 || y < 0 || y >= 12)
+        return 0;
+
+    // 1以外のマス、または訪問済みの場合
+    if (input[y][x] != 1 || output[y][x] == 1)
+        return 0;
+
+    // 訪問済みとして記録する
+    output[y][x] = 1;
+
+    // 上下左右の4方向を再帰的に探索する
+    return 1 + fill(x + 1, y)
+             + fill(x - 1, y)
+             + fill(x, y + 1)
+             + fill(x, y - 1);
 }
 
 int main(void)
 {
     int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
+
+    scanf("%d %d", &x, &y);
+
     printf("%d\n", fill(x, y));
+
     return 0;
 }
